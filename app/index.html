@@ -175,8 +175,10 @@ dialog pre{white-space:pre-wrap;font:14px/1.55 'IBM Plex Sans',sans-serif;backgr
 <form class="f" id="f" autocomplete="off">
 <div><label for="url">Job link</label><input id="url" type="url" placeholder="https://company.wd1.myworkdayjobs.com/..."><p class="det" id="det"></p></div>
 <div class="ai">
-<b>Fill from the posting with any AI</b>
-<ol><li>Click <b>Copy fill prompt</b>, then paste it into Claude, ChatGPT, Gemini, or Copilot.</li><li>Paste the job posting text or a screenshot of it under the prompt and send.</li><li>Copy the one line answer, paste it below, and click <b>Apply answer</b>.</li></ol>
+<b>Fastest: the Send to Hire Signal button</b>
+<p class="det" style="margin:4px 0 8px">Drag this button to your bookmarks bar once: <a class="btn" id="bmk" href="javascript:(()=>{const%20q=s=>{const%20e=document.querySelector(s);return%20e?e.textContent.replace(/%5Cs+/g,'%20').trim():''};const%20m=n=>{const%20e=document.querySelector('meta[property=%22'+n+'%22]');return%20e?e.content.trim():''};let%20r='',c='',h=location.hostname,u=location.href;if(/linkedin%5C./.test(h)){const%20id=new%20URLSearchParams(location.search).get('currentJobId');if(id)u='https://www.linkedin.com/jobs/view/'+id+'/';r=q('.job-details-jobs-unified-top-card__job-title')||q('.top-card-layout__title');c=q('.job-details-jobs-unified-top-card__company-name')||q('.topcard__org-name-link');if(!r||!c){const%20p=document.title.replace(/%5E%5C(%5Cd+%5C)%5Cs*/,'').split('%20|%20');if(p.length>=3){r=r||p[0];c=c||p[1]}}}else%20if(/workday/.test(h)){r=q('[data-automation-id=%22jobPostingHeader%22]')||q('h2')||q('h1');c=m('og:site_name')||h.split('.')[0]}else%20if(/greenhouse/.test(h)){r=q('.app-title')||q('h1');c=q('.company-name').replace(/%5Eat%5Cs+/i,'')||m('og:site_name')}else%20if(/lever%5C.co/.test(h)){r=q('.posting-headline%20h2')||q('h2');c=document.title.split('%20-%20')[0]}else{r=q('h1')||m('og:title');c=m('og:site_name')}window.open('https://lucho101770.github.io/algorithmic-monocultures-in-hiring/app/?'+new%20URLSearchParams({hs_u:u.split('%23')[0],hs_r:r.slice(0,160),hs_c:c.slice(0,120)}),'_blank')})()" onclick="event.preventDefault();document.getElementById('bmkNote').textContent='Drag it to your bookmarks bar instead of clicking it here. Then click it on any LinkedIn, Workday, Greenhouse, or Lever job page.'" title="Drag me to your bookmarks bar">Send to Hire Signal</a></p><p class="det" id="bmkNote">On any job page, click it in your bookmarks bar. Hire Signal opens with company, role, link, and platform filled in.</p>
+<b style="display:block;margin-top:12px">Or fill from the posting with any AI</b>
+<ol><li>Click <b>Copy fill prompt</b>, then paste it into Claude, ChatGPT, Gemini, or Copilot.</li><li>Paste the job posting text or a screenshot of it under the prompt and send.</li><li>The AI replies with one line. Copy that line, paste it in the AI answer box below, and click <b>Apply answer</b>. The box stays empty until you paste.</li></ol>
 <div class="row"><button type="button" class="btn ghost" id="cpFill">Copy fill prompt</button></div>
 <label for="aiAns" style="margin-top:10px">AI answer</label>
 <textarea id="aiAns" rows="2" placeholder='{"company":"","role":"",...}'></textarea>
@@ -289,8 +291,8 @@ function detect(u){if(!u)return null;const s=u.toLowerCase();for(const [k,v] of 
 function nrm(s){return String(s||'').toLowerCase().replace(/&amp;/g,'&').replace(/[^a-z0-9& ]+/g,' ').replace(/\b(inc|llc|ltd|corp|corporation|co|company|plc|gmbh|the)\b/g,' ').replace(/\s+/g,' ').trim()}
 function sameCo(a,b){const x=nrm(a),y=nrm(b);return !!x&&!!y&&(x===y||x.startsWith(y+' ')||y.startsWith(x+' '))}
 function toast(msg,undo){const h=$('toastHost');h.innerHTML='<div class="toast" role="status"><span>'+esc(msg)+'</span>'+(undo?'<button type="button" id="undo">Undo</button>':'')+'</div>';if(undo)$('undo').onclick=()=>{undo();h.innerHTML=''};clearTimeout(h._t);h._t=setTimeout(()=>h.innerHTML='',6000)}
-async function copy(text,note){try{await navigator.clipboard.writeText(text);note.textContent='Copied. Paste it into your AI.';return}catch(e){}
- const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();note.textContent=ok?'Copied. Paste it into your AI.':'Your browser blocked copying. Select the text in the box that opened and copy it.';if(!ok)openDlg('Copy this text','Select all and copy.',text)}
+async function copy(text,note,msg){try{await navigator.clipboard.writeText(text);note.textContent=msg||'Copied. Paste it into your AI.';return}catch(e){}
+ const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();note.textContent=ok?(msg||'Copied. Paste it into your AI.'):'Your browser blocked copying. Select the text in the box that opened and copy it.';if(!ok)openDlg('Copy this text','Select all and copy.',text)}
 function openDlg(t,m,b){$('dlgT').textContent=t;$('dlgM').textContent=m||'';$('dlgB').textContent=b||'';try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
 $('dlgX').onclick=()=>{try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}};
 
@@ -298,10 +300,10 @@ $('platform').innerHTML=PLATS.map(p=>'<option'+(p==='Company site'?' selected':'
 $('date').value=today();
 
 $('url').addEventListener('input',()=>{const p=detect($('url').value.trim());const d=$('det');d.classList.remove('warn');if(!p){d.textContent='';return}
- $('platform').value=PLATS.includes(p)?p:'Company site';d.textContent='Platform detected: '+p+'.'+(p==='LinkedIn'?' If you used Easy Apply, pick LinkedIn Easy Apply.':'')});
+ $('platform').value=PLATS.includes(p)?p:'Company site';d.textContent='Platform detected: '+p+'.'+(p==='LinkedIn'?' If you used Easy Apply, pick LinkedIn Easy Apply.':'')+($('company').value?'':' A link alone does not show the company or role. Use the Send to Hire Signal button or the AI box below, or type them in.')});
 
 const FILL='Read the job posting I paste below. It may be copied page text or a screenshot of a job board that lists other jobs; use only the ONE job in the main detail panel. Reply with only one line of JSON and nothing else, in this shape: {"company":"","role":"","platform":"","req":"","location":"","next":"","screen":"","industry":"","work":"","loc":""}. company is the hiring employer, never the job board or staffing platform unless it is the employer. role is the exact job title. platform is the applicant tracking system if the page shows one (Workday, Greenhouse, Lever, iCIMS, Taleo, SuccessFactors, Ashby, SmartRecruiters, Workable, LinkedIn Easy Apply), else "". req is the requisition or job ID if shown, else "". location is the work location if shown. next is any deadline or next step in under 120 characters, else "". screen is how applicants are screened if the posting says so: one of "Knockout questions", "Game assessment", "One way video", "AI chat screener", "Skills test", else "". industry is the employer\'s industry in two to four words. work is one of "Full time", "Contract", "Contract to hire", "Part time". loc is one of "Remote", "Hybrid", "On site" if shown, else "". Use only what is shown. Do not guess.\n\nJob posting:\n';
-$('cpFill').onclick=()=>copy(FILL,$('aiNote'));
+$('cpFill').onclick=()=>copy(FILL,$('aiNote'),'Copied. Now open your AI, paste it, add the job posting text or a screenshot under it, and send. Then paste the reply in the AI answer box and click Apply answer.');
 $('apply').onclick=()=>{const n=$('aiNote');n.classList.remove('warn');const raw=$('aiAns').value;const m=raw.match(/\{[\s\S]*\}/);let o=null;if(m){try{o=JSON.parse(m[0])}catch(e){}}
  if(!o||typeof o!=='object'){n.classList.add('warn');n.textContent='That does not look like the one line answer. Copy only the line that starts with { and ends with }.';return}
  if(o.company)$('company').value=String(o.company).slice(0,120);if(o.role)$('role').value=String(o.role).slice(0,160);
@@ -525,6 +527,11 @@ $('scan').onclick=async()=>{const n=$('impNote'),L=$('impList');L.innerHTML='';$
   showReview(res,n,'No application, rejection, interview, or AI screener emails in the last '+days+' day'+(days>1?'s':'')+'. '+all.length+' emails checked.')}
  catch(e){n.textContent=String(e.message||e).slice(0,240)}finally{$('scan').disabled=false}};
 msUI();msReturn();
+(()=>{const q=new URLSearchParams(location.search);if(!q.get('hs_u')&&!q.get('hs_c')&&!q.get('hs_r'))return;history.replaceState(null,'',location.origin+location.pathname);
+ if(q.get('hs_u')){$('url').value=q.get('hs_u');$('url').dispatchEvent(new Event('input'))}
+ if(q.get('hs_c'))$('company').value=q.get('hs_c');if(q.get('hs_r'))$('role').value=q.get('hs_r');
+ const d=$('det');d.textContent=(d.textContent?d.textContent.replace(/ A link alone[\s\S]*$/,'')+' ':'')+'Filled from the job page. Check the fields, then click Save application.';
+ $('h-add').scrollIntoView({behavior:'smooth'})})();
 
 })();
 </script>
