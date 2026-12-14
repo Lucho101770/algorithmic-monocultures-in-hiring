@@ -6,7 +6,7 @@ Compiled by Luis "Lucho" Freund, U.S. Marine Corps veteran.
 
 ## Start here
 
-1. **Use the app:** [Hire Signal](https://lucho101770.github.io/algorithmic-monocultures-in-hiring/app/). Free. No account. Works with Claude, ChatGPT, Gemini, and Copilot. Your log stays in your browser.
+1. **Use the app:** [Hire Signal](https://lucho101770.github.io/algorithmic-monocultures-in-hiring/app/). Free. No account. Works with Claude, ChatGPT, Gemini, and Copilot. Your log stays in your browser. Prefer to run it offline? [Download app/index.html](https://github.com/Lucho101770/algorithmic-monocultures-in-hiring/blob/main/app/index.html) and double click it; the Setup Guide shows what works offline.
 2. **Get set up:** drop [Hire Signal Setup Guide.md](00-Public%20Pack/Hire%20Signal%20Setup%20Guide.md) into any AI and type "Walk me through setting up Hire Signal."
 3. **Read the evidence:** [Job Seeker Field Guide 2026.md](00-Public%20Pack/Job%20Seeker%20Field%20Guide%202026.md), then the [study brief](00-Public%20Pack/Algorithmic%20Monocultures%20in%20Hiring%20Brief.md).
 4. **Audit your search:** paste [Job Search Audit Prompt.md](00-Public%20Pack/Job%20Search%20Audit%20Prompt.md) into any AI with your applications.

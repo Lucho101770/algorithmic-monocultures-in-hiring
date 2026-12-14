@@ -43,11 +43,23 @@ It is built on Stanford's 2026 study, Algorithmic Monocultures in Hiring (Bommas
 
 Check: you see the Hire Signal header and a "Saved in this browser" label at the top right.
 
+### Prefer to run it from your own computer?
+Hire Signal is one file. You can keep it on your computer and use it without the internet.
+1. Open https://github.com/Lucho101770/algorithmic-monocultures-in-hiring/blob/main/app/index.html
+2. Click the **Download raw file** button (the down arrow at the top right of the file).
+3. Save it somewhere you will find it, for example Documents, and rename it **Hire Signal.html**.
+4. Double click the file. It opens in your browser.
+
+What works the same: logging jobs, the AI fill and audit prompts, the scorecard, Option B email import (paste or drop), CSV and backup.
+What does not work from your computer: **Sign in with Microsoft** (Option A) and the **Send to Hire Signal** button. Both need the web version.
+Your saved log is separate in each version. To move it, use **Download backup** in one and **Import CSV or backup** in the other.
+
 ---
 
 ## Step 2. Log your first application
 1. In **Log an application**, paste the job link into **Job link**. The hiring platform fills in when the link shows it (Workday, Greenhouse, Lever, iCIMS, and others).
-2. Fill the rest in one of two ways:
+2. Fill the rest in one of three ways:
+   * **Send to Hire Signal button (web version):** drag the blue **Send to Hire Signal** button to your browser's bookmarks bar once (show the bar with Ctrl+Shift+B, or Cmd+Shift+B on a Mac). On any job page, click it in the bar. Hire Signal opens in a new tab with the link, company, role, and platform filled in. Check them before saving. A few job sites block bookmark buttons; on those, use the AI.
    * **Any AI:** click **Copy fill prompt**, paste it into your AI with the job posting text or a screenshot, copy the one line answer it returns, paste it into **AI answer**, and click **Apply answer**.
    * **By hand:** type the company and role.
 3. Set **How you applied**: Portal or job board, Referral, Recruiter reached out, or Direct to hiring manager.
