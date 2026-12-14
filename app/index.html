@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire Signal | Open Edition</title>
+<meta name="description" content="A free job search tracker that works with any AI. Log applications, see which channels convert, get flagged when a pipeline keeps saying no. Data stays in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04061A;--panel:#0A0F30;--ink:#F4F7FF;--mute:#9AA6D6;--line:rgba(154,166,214,.22);--soft:#141C4A;--blue:#3A63FF;--cyan:#5CC8FF;--red:#FF5468;--amber:#F5B544;--green:#34D399}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:radial-gradient(1400px 900px at 88% -6%,#1A2690 0%,#0A0F3A 32%,#04061A 68%) fixed #04061A;color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+a{color:var(--cyan)}a:hover{color:#9BE6FF}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px 56px}
+@media(max-width:700px){.wrap{padding:0 16px 40px}}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 0;margin-bottom:28px;border-bottom:1px solid rgba(154,166,214,.16)}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:40px;height:40px;border-radius:6px;background:linear-gradient(145deg,#5CC8FF,#3A63FF);box-shadow:0 0 24px rgba(58,99,255,.55);display:flex;align-items:center;justify-content:center;font:700 16px/1 'IBM Plex Sans',sans-serif;color:#fff}
+.top h1{font:700 20px/1.1 'IBM Plex Sans',sans-serif;color:#fff}
+.tag{font:500 12px/1.3 'IBM Plex Mono',monospace;color:#8E99C6;letter-spacing:.04em}
+.pillst{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(14,20,56,.8);font-size:13px;color:#D5DCF5}
+.pillst::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.pillst.warn::before{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.stack{display:flex;flex-direction:column;gap:24px}
+.panel{position:relative;background:rgba(10,15,48,.82);border:1px solid var(--line);border-radius:4px;padding:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.panel::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;border-radius:3px;background:#F4F7FF;box-shadow:0 0 4px 1px rgba(255,255,255,.9),0 0 10px 3px rgba(90,120,255,.95),0 0 24px 7px rgba(58,99,255,.55);pointer-events:none}
+.panel h2{font:600 22px/1.2 'IBM Plex Sans',sans-serif;color:#fff}
+.eyebrow{font:600 12px/1.2 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--cyan);margin-bottom:8px}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 0}
+.det{color:var(--mute);font-size:13px;margin:6px 0 0;min-height:1.2em}
+.det.warn{color:#fff;font-weight:600;border-left:3px solid var(--red);padding-left:8px}
+.big{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:18px;padding:24px 26px;border-radius:4px;border:1px solid rgba(92,200,255,.35);background:linear-gradient(160deg,rgba(58,99,255,.34),rgba(10,15,58,.9) 70%);box-shadow:0 0 48px rgba(58,99,255,.25)}
+.fig{font:700 clamp(52px,6vw,76px)/1 'IBM Plex Sans',sans-serif;letter-spacing:-.03em;color:#fff;text-shadow:0 0 28px rgba(155,230,255,.75)}
+.figl b{display:block;font:600 13px/1.2 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#9BE6FF}
+.figl span{display:block;margin-top:6px;color:#E3E9FF}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:700px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp div{background:rgba(14,21,68,.78);border:1px solid var(--line);border-radius:4px;padding:20px 22px}
+.kp b{display:block;font:700 36px/1 'IBM Plex Sans',sans-serif;color:#fff}
+.kp span{display:block;margin-top:8px;font-size:13px;color:var(--mute);line-height:1.3}
+.kp .hot{border-color:rgba(255,84,104,.5)}.kp .hot b{color:#FF8796}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:6px;background:rgba(4,6,26,.8);border:1px solid rgba(154,166,214,.18);margin-top:20px}
+.seg button{border:1px solid transparent;background:none;border-radius:4px;padding:8px 14px;min-height:40px;cursor:pointer;color:#D5DCF5}
+.seg button[aria-pressed=true]{background:rgba(58,99,255,.22);border-color:rgba(92,200,255,.45);color:#fff}
+.seg button:hover{border-color:rgba(92,200,255,.6)}
+.bars{display:grid;gap:14px;margin-top:18px}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 56px;gap:14px;align-items:center}
+@media(max-width:600px){.bar{grid-template-columns:110px minmax(0,1fr) 44px}}
+.bar .n{display:block;font:500 12px/1.3 'IBM Plex Mono',monospace;color:#8E99C6}
+.bar .t{display:flex;height:26px;background:#141C4A;border:1px solid rgba(154,166,214,.18);border-radius:4px;overflow:hidden}
+.bar .v{text-align:right;font:600 18px/1 'IBM Plex Sans',sans-serif;color:#fff}
+.bar.hot .lb{color:#FF8796;font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(154,166,214,.12);font-size:12px;color:var(--mute)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ah{font:600 16px/1.2 'IBM Plex Sans',sans-serif;color:#fff;margin-top:28px;display:flex;align-items:center;gap:8px}
+.cnt{background:var(--red);color:#fff;border-radius:99px;padding:1px 10px;font:600 13px/1.5 'IBM Plex Mono',monospace;box-shadow:0 0 16px rgba(255,84,104,.55)}
+.cnt:empty{display:none}
+.wk{display:grid;gap:8px;align-items:end;height:140px;margin-top:12px;border-bottom:1px solid rgba(154,166,214,.18)}
+.wk div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.wk em{font:600 13px/1 'IBM Plex Mono',monospace;color:#E3E9FF;text-align:center;font-style:normal;margin-bottom:6px}
+.wk i{display:block;position:relative;min-height:2px;background:linear-gradient(180deg,#4A72FF,#2A47D8);border-radius:6px 6px 0 0;box-shadow:0 0 16px rgba(58,99,255,.45)}
+.wk u{position:absolute;left:0;right:0;bottom:0;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.wkl{display:grid;gap:8px;margin-top:8px;font:500 12px/1 'IBM Plex Mono',monospace;color:#8E99C6;text-align:center}
+.alert{border:1px solid rgba(255,84,104,.38);background:rgba(255,84,104,.08);border-radius:4px;padding:16px;margin-top:12px;color:#C9D3F5;font-size:14px}
+.alert b{display:block;color:#fff;font-weight:600;font-size:15px;margin-bottom:4px}
+.alert.amb{border-color:rgba(245,181,68,.45);background:rgba(245,181,68,.08)}
+.alert.calm{border-color:var(--line);background:rgba(14,21,68,.6)}
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;max-width:860px;margin-top:16px}
+form.f>*{grid-column:1/-1}
+form.f>.h{grid-column:auto}
+@media(max-width:560px){form.f{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:13px;font-weight:600;color:#D5DCF5;margin-bottom:3px}
+input,select,textarea{width:100%;background:rgba(4,6,26,.8);border:1px solid rgba(154,166,214,.25);border-radius:6px;padding:8px 10px;min-height:40px;font-size:15px;color:var(--ink)}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#7C88B8}
+select option{background:#0A0F30}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#url{max-width:520px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;text-decoration:none;border:0;background:linear-gradient(180deg,#4A72FF,#2A47D8);color:#fff;border-radius:6px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 0 18px rgba(58,99,255,.45);white-space:nowrap}
+.btn:hover{filter:brightness(1.12);color:#fff}
+.btn.ghost{background:rgba(14,20,56,.8);border:1px solid rgba(92,200,255,.35);box-shadow:none}
+.btn.ghost:hover{border-color:rgba(92,200,255,.7)}
+.btn.danger{background:rgba(255,84,104,.14);border:1px solid rgba(255,84,104,.5);box-shadow:none}
+.ai{border:1px dashed rgba(92,200,255,.35);border-radius:6px;padding:14px;background:rgba(4,6,26,.45)}
+.ai ol{margin:6px 0 10px;padding-left:1.2em;font-size:14px;color:#C9D3F5}
+.tw{overflow:auto;max-height:600px;margin-top:14px;border:1px solid rgba(154,166,214,.14);border-radius:4px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:900px}
+thead th{position:sticky;top:0;z-index:1;background:#0A0F30;text-align:left;font:600 12px/1.2 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#8E99C6;padding:12px 10px;border-bottom:1px solid rgba(154,166,214,.22)}
+thead tr.flt th{top:41px;text-transform:none;letter-spacing:0;padding:6px 6px 10px}
+.flt input,.flt select{min-height:34px;padding:5px 7px;font-size:13px;font-family:'IBM Plex Sans',sans-serif}
+td{padding:12px 10px;border-bottom:1px solid rgba(154,166,214,.10);vertical-align:middle}
+td.d{font-family:'IBM Plex Mono',monospace;color:var(--mute);white-space:nowrap}
+tbody tr:hover td{background:rgba(58,99,255,.08)}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid}
+.s-Applied{background:rgba(154,166,214,.14);border-color:rgba(154,166,214,.35);color:#E3E9FF}
+.s-StartChat{background:rgba(245,181,68,.16);border-color:rgba(245,181,68,.6);color:#FFD58A}
+.s-Screening{background:rgba(155,230,255,.14);border-color:rgba(155,230,255,.55);color:#9BE6FF}
+.s-Interview{background:#3A63FF;border-color:#3A63FF;color:#fff;box-shadow:0 0 12px rgba(58,99,255,.5)}
+.s-Offer{background:#34D399;border-color:#34D399;color:#04061A;box-shadow:0 0 12px rgba(52,211,153,.5)}
+.s-Rejected{background:rgba(255,84,104,.18);border-color:rgba(255,84,104,.55);color:#FFB3BD}
+.lnk{background:none;border:0;color:var(--cyan);text-decoration:underline;cursor:pointer;min-height:34px;padding:0 4px;font-size:13px}
+.nb{background:rgba(14,21,68,.78);border:1px solid rgba(92,200,255,.3);border-radius:99px;padding:4px 10px;min-height:30px;font-size:12px;cursor:pointer;color:#E3E9FF}
+.out{white-space:pre-wrap;background:#141C4A;border-radius:4px;padding:12px;margin-top:12px;font-size:14px}
+.out:empty{display:none}
+.flag{color:#FF8796;font-weight:600}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#F4F7FF;color:#04061A;padding:10px 14px;border-radius:6px;font-size:14px;display:flex;gap:12px;align-items:center;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:32px}
+dialog{background:#0A0F30;color:var(--ink);border:1px solid var(--line);border-radius:8px;max-width:680px;width:calc(100% - 32px);padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog pre{white-space:pre-wrap;font:14px/1.55 'IBM Plex Sans',sans-serif;background:#141C4A;border-radius:4px;padding:12px}
+.foot{margin-top:28px;font-size:13px;color:var(--mute)}
+.foot p{margin:6px 0}
+@media(max-width:640px){table{min-width:0}thead{display:none}tbody tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px}td::before{content:attr(data-l);color:var(--mute);font-size:12px}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ih{display:flex;align-items:center;gap:12px}
+.ico{width:40px;height:40px;border-radius:6px;background:rgba(58,99,255,.14);border:1px solid rgba(92,200,255,.35);display:flex;align-items:center;justify-content:center;flex:none}
+.opt{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:6px;background:rgba(14,21,68,.5)}
+.optt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center}
+.optt .det{grid-column:2}
+.num{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 14px/1 'IBM Plex Mono',monospace;background:rgba(58,99,255,.22);border:1px solid rgba(92,200,255,.45);color:#fff}
+.dz{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:4px;border:1.5px dashed rgba(92,200,255,.45);background:rgba(58,99,255,.06)}
+.dz.drop{border-color:var(--cyan);background:rgba(58,99,255,.18)}
+.irow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:400;margin:0;color:var(--ink)}
+.irow input{width:20px;min-height:20px;margin-top:2px}
+.irow .n{display:block;color:var(--mute);font-size:12px}
+.tg{display:inline-block;font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:4px 7px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.tg.r{background:rgba(255,84,104,.18);color:#FFB3BD}.tg.i{background:#3A63FF;color:#fff}.tg.a{background:rgba(154,166,214,.16);color:#E3E9FF}.tg.s{background:rgba(245,181,68,.18);color:#FFD58A}
+.br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:700px){.br{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.br div{background:rgba(14,21,68,.6);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.br b{display:block;font:600 20px/1.2 'IBM Plex Sans',sans-serif;color:#fff;overflow-wrap:anywhere}
+.br span{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
+.sm{display:block;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand"><div class="logo" aria-hidden="true">HS</div><div><h1>Hire Signal</h1><div class="tag">OPEN EDITION · WORKS WITH ANY AI</div></div></div>
+<div class="pillst" id="store">Saved in this browser</div>
+</header>
+
+<main class="stack">
+
+<section class="panel" aria-labelledby="h-score">
+<div class="eyebrow">CHANNEL READOUT · YOUR LOG</div>
+<h2 id="h-score">Channel scorecard</h2>
+<p class="sub">Response rate equals start chat, screening, interview, offer or rejection, divided by applications. See which channels convert and get flagged when a pipeline keeps saying no.</p>
+<div class="big"><div class="fig" id="kpi">0%</div><div class="figl"><b>OVERALL RESPONSE RATE</b><span id="kpiL">No applications yet.</span></div></div>
+<div class="kp" id="kp"></div>
+<div class="seg" role="group" aria-label="Group by"><button type="button" id="byCh" aria-pressed="true">By channel</button><button type="button" id="byPf" aria-pressed="false">By platform</button><button type="button" id="bySc" aria-pressed="false">By screening</button></div>
+<p class="det" id="grpHelp"></p>
+<div class="bars" id="bars"></div>
+<div class="lg" id="legend"></div>
+<h3 class="ah">Weekly volume</h3>
+<div class="wk" id="wk"></div><div class="wkl" id="wkl"></div>
+<p class="det">Bar height is applications logged that week. Cyan is the share that got a response.</p>
+<h3 class="ah">Breadth check</h3>
+<p class="det">A pipeline is one screening system, or one person you reached directly. The study found that repeat applications through shared screening systems keep landing on the same rejection, so reach more distinct pipelines, not just more applications.</p>
+<div class="br" id="br"></div>
+<h3 class="ah">Alerts <span class="cnt" id="alN"></span></h3>
+<div id="alerts"></div>
+</section>
+
+<section class="panel" aria-labelledby="h-add">
+<h2 id="h-add"><span id="formTitle">Log an application</span></h2>
+<p class="sub">Paste the job link and the platform fills in. Use any AI to read the posting for you, or type it in.</p>
+<form class="f" id="f" autocomplete="off">
+<div><label for="url">Job link</label><input id="url" type="url" placeholder="https://company.wd1.myworkdayjobs.com/..."><p class="det" id="det"></p></div>
+<div class="ai">
+<b>Fill from the posting with any AI</b>
+<ol><li>Click <b>Copy fill prompt</b>, then paste it into Claude, ChatGPT, Gemini, or Copilot.</li><li>Paste the job posting text or a screenshot of it under the prompt and send.</li><li>Copy the one line answer, paste it below, and click <b>Apply answer</b>.</li></ol>
+<div class="row"><button type="button" class="btn ghost" id="cpFill">Copy fill prompt</button></div>
+<label for="aiAns" style="margin-top:10px">AI answer</label>
+<textarea id="aiAns" rows="2" placeholder='{"company":"","role":"",...}'></textarea>
+<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="apply">Apply answer</button></div>
+<p class="det" id="aiNote"></p>
+</div>
+<div class="h"><label for="company">Company</label><input id="company" required></div>
+<div class="h"><label for="role">Role</label><input id="role" required></div>
+<div class="h"><label for="platform">Hiring platform</label><select id="platform"></select></div>
+<div class="h"><label for="channel">How you applied</label><select id="channel"><option value="direct">Direct to hiring manager</option><option value="portal" selected>Portal or job board</option><option value="recruiter">Recruiter reached out</option><option value="referral">Referral</option></select></div>
+<div class="h"><label for="status">Status</label><select id="status"><option selected>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Screening</option><option>Start Chat</option></select></div>
+<div class="h"><label for="date">Date applied</label><input id="date" type="date"></div>
+<div class="h"><label for="screen">Screening type</label><select id="screen"><option value="">Not sure</option><option>Resume or ATS only</option><option>Knockout questions</option><option>Game assessment</option><option>One way video</option><option>AI chat screener</option><option>Skills test</option><option>Human first</option></select></div>
+<div class="h"><label for="industry">Industry</label><input id="industry" list="indList" placeholder="Aerospace and defense"><datalist id="indList"><option value="Aerospace and defense"><option value="Energy and utilities"><option value="Data centers"><option value="Manufacturing"><option value="Automotive and EV"><option value="Space"><option value="Maritime and shipbuilding"><option value="Logistics and freight"><option value="Medical devices"><option value="Semiconductors"><option value="Consumer goods"><option value="Consulting"><option value="Government"><option value="Technology"></datalist></div>
+<div class="h"><label for="work">Work type</label><select id="work"><option>Full time</option><option>Contract</option><option>Contract to hire</option><option>Part time</option></select></div>
+<div class="h"><label for="loc">Location type</label><select id="loc"><option value="">Not sure</option><option>Remote</option><option>Hybrid</option><option>On site</option></select></div>
+<div><label for="contact">Human contact (name, optional)</label><input id="contact" placeholder="Who you spoke with or messaged"></div>
+<div><label for="notes">Next step and notes</label><textarea id="notes" rows="2" placeholder="Requisition number, next step, deadline, email text"></textarea></div>
+<div class="row"><button class="btn" type="submit" id="save">Save application</button><button class="btn ghost" type="button" id="cancel" hidden>Cancel edit</button></div>
+<p class="det" id="saveNote"></p>
+</form>
+</section>
+
+<section class="panel" aria-labelledby="h-imp">
+<div class="ih"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5CC8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h2 id="h-imp">Import from Outlook</h2></div>
+<p class="sub">Finds application confirmations, rejections, interview invites, and AI screeners, including LinkedIn's emails. Rejections and interviews update the matching job. You approve each one before it saves.</p>
+<div class="opt">
+<div class="optt"><span class="num">A</span><b>Connect Outlook</b><span class="det" style="margin:0">Outlook.com, Hotmail, or Microsoft 365. Sign in with Microsoft. Your mail is read in this browser only. It never passes through any other server.</span></div>
+<div class="row" style="margin-top:10px"><button type="button" class="btn" id="msIn">Sign in with Microsoft</button><span class="det" id="msWho" style="margin:0"></span><button type="button" class="btn ghost" id="msOut" hidden>Sign out</button></div>
+<div class="row" style="margin-top:10px" id="msScanRow" hidden><label for="impDays" class="vh">Import window</label><select id="impDays" style="width:auto"><option value="1">Last 1 day</option><option value="3">Last 3 days</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select><button type="button" class="btn" id="scan">Scan inbox</button></div>
+<p class="det" id="impNote"></p>
+<div id="impList"></div>
+</div>
+<div class="opt">
+<div class="optt"><span class="num">B</span><b>No sign in: paste or drop an email</b><span class="det" style="margin:0">Works with any email app. Copy the email and paste it here, or save it as a file (.eml or .msg) and drop it in. In Outlook, drag the email to your desktop to save it.</span></div>
+<div class="dz" id="edz" style="margin-top:10px"><textarea id="emTxt" rows="3" placeholder="Paste the email here: subject, sender, and body"></textarea><div class="row"><button type="button" class="btn ghost" id="emRead">Read email</button><button type="button" class="btn ghost" id="emFileBtn">Choose .eml or .msg files</button><input type="file" id="emFile" accept=".eml,.msg,message/rfc822" multiple hidden></div></div>
+<p class="det" id="emNote"></p>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="h-log">
+<div class="row" style="justify-content:space-between"><h2 id="h-log">Application log</h2><input id="q" type="search" placeholder="Search company or role" aria-label="Search applications" style="max-width:260px"></div>
+<p class="sub">Offers first, then interviews, screenings and AI screeners waiting. Everything else newest first.</p>
+<div class="tw"><table><thead><tr><th>Date</th><th>Company</th><th>Role</th><th>Platform</th><th>Channel</th><th>Status</th><th>Notes</th><th></th></tr>
+<tr class="flt"><th><select id="fDate" aria-label="Filter by date"><option value="">All</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></th><th><input id="fCo" placeholder="Filter" aria-label="Filter by company"></th><th><input id="fRole" placeholder="Filter" aria-label="Filter by role"></th><th><select id="fPf" aria-label="Filter by platform"><option value="">All</option></select></th><th><select id="fCh" aria-label="Filter by channel"><option value="">All</option><option value="direct">Direct</option><option value="portal">Portal</option><option value="recruiter">Recruiter</option><option value="referral">Referral</option></select></th><th><select id="fSt" aria-label="Filter by status"><option value="">All</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Screening</option><option>Start Chat</option></select></th><th></th><th><button type="button" class="lnk" id="fClear">Clear</button></th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+</section>
+
+<section class="panel" aria-labelledby="h-ai">
+<h2 id="h-ai">AI audit and two week plan</h2>
+<p class="sub">Copies your log with an evidence based audit prompt. Paste it into any AI. It returns a channel audit, flags, and the five moves to make next. Nothing is sent anywhere until you paste it.</p>
+<div class="row" style="margin-top:14px"><button type="button" class="btn" id="cpAudit">Copy audit prompt with my data</button>
+<a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="btn ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini</a><a class="btn ghost" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Open Copilot</a></div>
+<p class="det" id="auditNote"></p>
+</section>
+
+<section class="panel" aria-labelledby="h-scam">
+<h2 id="h-scam">Posting check</h2>
+<p class="sub">Paste a posting or recruiter message. Checks it here, in your browser, against FTC job scam red flags.</p>
+<label for="scam" style="margin-top:12px">Posting or message text</label>
+<textarea id="scam" rows="5" placeholder="Paste the text here"></textarea>
+<div class="row" style="margin-top:10px"><button type="button" class="btn" id="runScam">Check it</button></div>
+<div class="out" id="scamOut"></div>
+</section>
+
+<section class="panel" aria-labelledby="h-data">
+<h2 id="h-data">Your data</h2>
+<p class="sub">Your log lives only in this browser on this device. Nothing is uploaded. Back it up, move it to another computer, or open it in Excel or Google Sheets.</p>
+<div class="row" style="margin-top:14px"><button type="button" class="btn ghost" id="exCsv">Download CSV</button><button type="button" class="btn ghost" id="exJson">Download backup</button><button type="button" class="btn ghost" id="imBtn">Import CSV or backup</button><input type="file" id="imFile" accept=".csv,.json,text/csv,application/json" hidden><button type="button" class="btn danger" id="wipe">Delete all data</button></div>
+<p class="det" id="dataNote"></p>
+</section>
+
+</main>
+
+<footer class="foot">
+<p>Built on Bommasani, Bana, Creel, Jurafsky, and Liang, <a href="https://arxiv.org/abs/2605.27371" target="_blank" rel="noopener">Algorithmic Monocultures in Hiring</a>, FAccT 2026 (CC BY 4.0). Scam flags from the <a href="https://consumer.ftc.gov/articles/job-scams" target="_blank" rel="noopener">FTC</a>.</p>
+<p>Information, not legal or career advice. Report job scams at <a href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener">ReportFraud.ftc.gov</a>.</p>
+</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT"><h3 id="dlgT"></h3><p class="det" id="dlgM"></p><pre id="dlgB"></pre><div class="row"><button type="button" class="btn ghost" id="dlgX">Close</button></div></dialog>
+<div id="toastHost" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='hireSignalOpen.v1';
+const PF=[['myworkdayjobs','Workday'],['workday','Workday'],['greenhouse','Greenhouse'],['lever.co','Lever'],['icims','iCIMS'],['taleo','Taleo'],['successfactors','SuccessFactors'],['sapsf','SuccessFactors'],['oraclecloud','Oracle Cloud'],['ashbyhq','Ashby'],['smartrecruiters','SmartRecruiters'],['jobvite','Jobvite'],['workable','Workable'],['bamboohr','BambooHR'],['ultipro','UKG'],['ukg.','UKG'],['adp.com','ADP'],['paylocity','Paylocity'],['pymetrics','Harver'],['harver','Harver'],['hirevue','HireVue'],['linkedin.com','LinkedIn'],['indeed.com','Indeed'],['clearancejobs','ClearanceJobs'],['usajobs','USAJOBS'],['ziprecruiter','ZipRecruiter'],['glassdoor','Glassdoor'],['dice.com','Dice']];
+const PLATS=[...new Set(PF.map(p=>p[1]))].concat(['LinkedIn Easy Apply','Company site','Unknown']).sort((a,b)=>a.localeCompare(b));
+const CH={direct:'Direct',portal:'Portal',recruiter:'Recruiter',referral:'Referral'};
+const SCHELP='How the employer screened you: resume only, knockout questions, a game assessment, one way video, an AI chat, a skills test, or a person first. The Stanford study looked at a game assessment used by many employers.';
+const pipe=a=>a.channel!=='portal'?'Human: '+nrm(a.company):(a.platform||'Unknown')+'|'+(a.screen||'');
+const pipeLabel=k=>k.startsWith('Human: ')?'People (referral, recruiter, direct)':k.replace('|',' · ').replace(/ · $/,'');
+const CHHELP='How you applied: portal or job board, referral, recruiter reached out, or direct to the hiring manager. Shows which approach gets responses.';
+const PFHELP='Which hiring system screened you. A platform with repeated rejections and no positive replies is a pipeline to stop feeding.';
+const RESP=['Start Chat','Screening','Interview','Offer','Rejected'],POS=['Screening','Interview','Offer'];
+const SEGS=[['Offer','#34D399'],['Interview','#3A63FF'],['Screening','#9BE6FF'],['Start Chat','#F5B544'],['Rejected','#FF5468']];
+const PRI={'Offer':0,'Interview':1,'Screening':2,'Start Chat':3};
+let items=[],editId=null,group='ch',mem=false,forceSave=false;
+
+function load(){try{const r=localStorage.getItem(KEY);items=r?JSON.parse(r):[];if(!Array.isArray(items))items=[]}catch(e){mem=true;items=[];$('store').textContent='Not saved: this browser blocks storage. Download a backup before you close.';$('store').classList.add('warn')}}
+function persist(){if(mem)return;try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){mem=true;$('store').textContent='Not saved: storage is full or blocked. Download a backup.';$('store').classList.add('warn')}}
+const pad=n=>String(n).padStart(2,'0');
+const dayStr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dayStr(new Date());
+const fmtD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s.slice(5,7)+'-'+s.slice(8,10)+'-'+s.slice(0,4):(s||'');
+function detect(u){if(!u)return null;const s=u.toLowerCase();for(const [k,v] of PF)if(s.includes(k))return v;try{new URL(u);return 'Company site'}catch(e){return null}}
+function nrm(s){return String(s||'').toLowerCase().replace(/&amp;/g,'&').replace(/[^a-z0-9& ]+/g,' ').replace(/\b(inc|llc|ltd|corp|corporation|co|company|plc|gmbh|the)\b/g,' ').replace(/\s+/g,' ').trim()}
+function sameCo(a,b){const x=nrm(a),y=nrm(b);return !!x&&!!y&&(x===y||x.startsWith(y+' ')||y.startsWith(x+' '))}
+function toast(msg,undo){const h=$('toastHost');h.innerHTML='<div class="toast" role="status"><span>'+esc(msg)+'</span>'+(undo?'<button type="button" id="undo">Undo</button>':'')+'</div>';if(undo)$('undo').onclick=()=>{undo();h.innerHTML=''};clearTimeout(h._t);h._t=setTimeout(()=>h.innerHTML='',6000)}
+async function copy(text,note){try{await navigator.clipboard.writeText(text);note.textContent='Copied. Paste it into your AI.';return}catch(e){}
+ const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();note.textContent=ok?'Copied. Paste it into your AI.':'Your browser blocked copying. Select the text in the box that opened and copy it.';if(!ok)openDlg('Copy this text','Select all and copy.',text)}
+function openDlg(t,m,b){$('dlgT').textContent=t;$('dlgM').textContent=m||'';$('dlgB').textContent=b||'';try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+$('dlgX').onclick=()=>{try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}};
+
+$('platform').innerHTML=PLATS.map(p=>'<option'+(p==='Company site'?' selected':'')+'>'+esc(p)+'</option>').join('');
+$('date').value=today();
+
+$('url').addEventListener('input',()=>{const p=detect($('url').value.trim());const d=$('det');d.classList.remove('warn');if(!p){d.textContent='';return}
+ $('platform').value=PLATS.includes(p)?p:'Company site';d.textContent='Platform detected: '+p+'.'+(p==='LinkedIn'?' If you used Easy Apply, pick LinkedIn Easy Apply.':'')});
+
+const FILL='Read the job posting I paste below. It may be copied page text or a screenshot of a job board that lists other jobs; use only the ONE job in the main detail panel. Reply with only one line of JSON and nothing else, in this shape: {"company":"","role":"","platform":"","req":"","location":"","next":"","screen":"","industry":"","work":"","loc":""}. company is the hiring employer, never the job board or staffing platform unless it is the employer. role is the exact job title. platform is the applicant tracking system if the page shows one (Workday, Greenhouse, Lever, iCIMS, Taleo, SuccessFactors, Ashby, SmartRecruiters, Workable, LinkedIn Easy Apply), else "". req is the requisition or job ID if shown, else "". location is the work location if shown. next is any deadline or next step in under 120 characters, else "". screen is how applicants are screened if the posting says so: one of "Knockout questions", "Game assessment", "One way video", "AI chat screener", "Skills test", else "". industry is the employer\'s industry in two to four words. work is one of "Full time", "Contract", "Contract to hire", "Part time". loc is one of "Remote", "Hybrid", "On site" if shown, else "". Use only what is shown. Do not guess.\n\nJob posting:\n';
+$('cpFill').onclick=()=>copy(FILL,$('aiNote'));
+$('apply').onclick=()=>{const n=$('aiNote');n.classList.remove('warn');const raw=$('aiAns').value;const m=raw.match(/\{[\s\S]*\}/);let o=null;if(m){try{o=JSON.parse(m[0])}catch(e){}}
+ if(!o||typeof o!=='object'){n.classList.add('warn');n.textContent='That does not look like the one line answer. Copy only the line that starts with { and ends with }.';return}
+ if(o.company)$('company').value=String(o.company).slice(0,120);if(o.role)$('role').value=String(o.role).slice(0,160);
+ const pf=String(o.platform||'').trim();const hit=PLATS.find(p=>p.toLowerCase()===pf.toLowerCase());if(hit)$('platform').value=hit;
+ ['screen','work','loc'].forEach(k=>{const v=String(o[k]||'').trim();const opt=[...$(k).options].find(x=>x.text.toLowerCase()===v.toLowerCase());if(opt)$(k).value=opt.value||opt.text});if(o.industry)$('industry').value=String(o.industry).slice(0,60);
+ const nt=[o.req?'Req '+String(o.req).slice(0,30):'',o.location?String(o.location).slice(0,60):'',o.next?String(o.next).slice(0,160):''].filter(Boolean).join('. ');if(nt&&!$('notes').value.trim())$('notes').value=nt;
+ n.textContent='Filled in. Check the fields, then click Save application.';$('company').focus()};
+
+function resetForm(){$('f').reset();$('date').value=today();$('platform').value='Company site';$('det').textContent='';$('aiAns').value='';$('aiNote').textContent='';$('saveNote').textContent='';$('saveNote').classList.remove('warn');editId=null;forceSave=false;$('formTitle').textContent='Log an application';$('save').textContent='Save application';$('cancel').hidden=true}
+$('cancel').onclick=resetForm;
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const a={id:editId||('a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),company:$('company').value.trim(),role:$('role').value.trim(),url:$('url').value.trim(),platform:$('platform').value,channel:$('channel').value,status:$('status').value,date:$('date').value||today(),contact:$('contact').value.trim(),notes:$('notes').value.trim(),screen:$('screen').value,industry:$('industry').value.trim(),work:$('work').value,loc:$('loc').value,updated:Date.now()};
+ if(!a.company||!a.role)return;
+ if(!editId&&!forceSave){const d=items.find(x=>sameCo(x.company,a.company)&&nrm(x.role)===nrm(a.role));if(d){const n=$('saveNote');n.classList.add('warn');n.innerHTML=esc(d.company+', '+d.role+' is already in your log ('+fmtD(d.date)+', '+d.status+').')+' <button type="button" class="btn ghost" id="dupEd">Open that entry</button> <button type="button" class="btn ghost" id="dupSv">Save anyway</button>';$('dupEd').onclick=()=>startEdit(d.id);$('dupSv').onclick=()=>{forceSave=true;$('f').requestSubmit()};return}}
+ const was=editId;if(editId)items=items.map(x=>x.id===editId?a:x);else items.push(a);persist();resetForm();render();toast(was?'Application updated':'Application saved')});
+
+function startEdit(id){const a=items.find(x=>x.id===id);if(!a)return;editId=id;['company','role','url','platform','channel','status','date','contact','notes','screen','industry','work','loc'].forEach(k=>{$(k).value=a[k]||''});if(!$('work').value)$('work').value='Full time';if(!$('platform').value)$('platform').value='Unknown';$('formTitle').textContent='Edit application';$('save').textContent='Update';$('cancel').hidden=false;$('saveNote').textContent='';$('company').scrollIntoView({behavior:'smooth',block:'center'});$('company').focus()}
+
+$('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e)startEdit(b.dataset.e);
+ else if(b.dataset.x){const a=items.find(x=>x.id===b.dataset.x);if(!a)return;items=items.filter(x=>x.id!==a.id);persist();render();toast('Deleted '+a.company,()=>{items.push(a);persist();render()})}
+ else if(b.dataset.n){const a=items.find(x=>x.id===b.dataset.n);if(a)openDlg(a.company+(a.role?', '+a.role:''),fmtD(a.date)+' · '+(a.platform||'')+' · '+a.status+(a.contact?' · Contact: '+a.contact:''),a.notes||'')}});
+
+['q','fDate','fCo','fRole','fPf','fCh','fSt'].forEach(id=>$(id).addEventListener('input',render));
+$('fClear').onclick=()=>{['q','fDate','fCo','fRole','fPf','fCh','fSt'].forEach(id=>$(id).value='');render()};
+$('byCh').onclick=()=>{group='ch';render()};$('byPf').onclick=()=>{group='pf';render()};$('bySc').onclick=()=>{group='sc';render()};
+
+function rate(l){const n=l.length,r=l.filter(a=>RESP.includes(a.status)).length;return{n,r,p:n?Math.round(r*100/n):0}}
+function render(){
+ const data=items;
+ $('byCh').setAttribute('aria-pressed',group==='ch');$('byPf').setAttribute('aria-pressed',group==='pf');$('bySc').setAttribute('aria-pressed',group==='sc');$('grpHelp').textContent=group==='ch'?CHHELP:group==='pf'?PFHELP:SCHELP;
+ const all=rate(data);$('kpi').textContent=all.p+'%';$('kpiL').textContent=all.n?all.r+' of '+all.n+' applications got a reply, rejections included.':'No applications yet. Log your first one below.';
+ const stale=data.filter(a=>a.status==='Applied'&&a.channel==='portal'&&!a.contact&&(Date.now()-new Date(a.date+'T12:00').getTime())>7*864e5);
+ const act=data.filter(a=>['Applied','Start Chat','Screening','Interview'].includes(a.status)).length;
+ const T=[['Applications',data.length,''],['Active pipeline',act,''],['Distinct pipelines reached',new Set(data.map(pipe)).size,''],['Portal apps with no human contact after 7 days',stale.length,stale.length?'hot':'']];
+ $('kp').innerHTML=T.map(t=>'<div class="'+t[2]+'"><b>'+t[1]+'</b><span>'+esc(t[0])+'</span></div>').join('');
+ const gk=a=>group==='ch'?a.channel:group==='pf'?(a.platform||'Unknown'):(a.screen||'Not sure');const keys=group==='ch'?Object.keys(CH):[...new Set(data.map(gk))];
+ const rows=keys.map(k=>{const l=data.filter(a=>gk(a)===k);return{label:group==='ch'?CH[k]:k,...rate(l),rej:l.filter(a=>a.status==='Rejected').length,pos:l.filter(a=>POS.includes(a.status)).length,seg:SEGS.map(([s,c])=>[s,c,l.filter(a=>a.status===s).length])}}).filter(r=>r.n).sort((a,b)=>b.p-a.p||b.n-a.n);
+ $('bars').innerHTML=rows.length?rows.map(r=>'<div class="bar'+(group==='pf'&&r.rej>=2&&r.pos===0?' hot':'')+'"><span><span class="lb">'+esc(r.label)+'</span><span class="n">'+r.n+' applied, '+r.r+(r.r===1?' reply':' replies')+'</span></span><div class="t" title="'+esc(r.seg.filter(s=>s[2]).map(s=>s[0]+' '+s[2]).join(', ')||'No replies yet')+'">'+r.seg.filter(s=>s[2]).map(s=>'<div style="width:'+(s[2]*100/r.n)+'%;background:'+s[1]+';box-shadow:0 0 14px '+s[1]+'"></div>').join('')+'</div><span class="v">'+r.p+'%</span></div>').join(''):'<p class="det">No applications yet.</p>';
+ $('legend').innerHTML=SEGS.map(([s,c])=>'<span><i style="background:'+c+'"></i>'+esc(s)+' '+data.filter(a=>a.status===s).length+'</span>').join('')+'<span><i style="background:#141C4A;outline:1px solid rgba(154,166,214,.3)"></i>No response '+data.filter(a=>!RESP.includes(a.status)).length+'</span>';
+ // weekly volume: weeks start Monday, from 11/30/2026 or the first logged week if earlier, up to 16 weeks
+ const W=[];const mon=new Date();mon.setHours(12,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+ const first=data.reduce((m,x)=>x.date&&x.date<m?x.date:m,'2026-11-30');const st=new Date(first+'T12:00:00');st.setDate(st.getDate()-((st.getDay()+6)%7));let nW=Math.round((mon-st)/(7*864e5));nW=Math.max(0,Math.min(nW,15));
+ for(let i=nW;i>=0;i--){const s=new Date(mon);s.setDate(s.getDate()-7*i);const e=new Date(s);e.setDate(e.getDate()+6);const a=dayStr(s),b=dayStr(e);const l=data.filter(x=>x.date>=a&&x.date<=b);W.push({a,n:l.length,r:l.filter(x=>RESP.includes(x.status)).length})}
+ const mx=Math.max(1,...W.map(w=>w.n));const gc='repeat('+W.length+',minmax(0,1fr))';$('wk').style.gridTemplateColumns=gc;$('wkl').style.gridTemplateColumns=gc;
+ $('wk').innerHTML=W.map(w=>'<div title="Week of '+esc(fmtD(w.a))+': '+w.n+' logged, '+w.r+' replies"><em>'+(w.n||'')+'</em><i style="height:'+(w.n*80/mx)+'%"><u style="height:'+(w.n?w.r*100/w.n:0)+'%"></u></i></div>').join('');
+ $('wkl').innerHTML=W.map(w=>'<span>'+esc(w.a.slice(5,7)+'/'+w.a.slice(8,10))+'</span>').join('');
+ // alerts
+ const al=[];const sc=data.filter(a=>a.status==='Start Chat');
+ if(sc.length)al.push(['amb',sc.length+' AI screener'+(sc.length>1?'s':'')+' waiting: '+sc.slice(0,3).map(a=>a.company).join(', ')+(sc.length>3?', and more':''),'Complete each one soon. Short, structured answers with one example and one number each, consistent with your resume. Then set the status to Applied or Screening.']);
+ const byP={};data.forEach(a=>{const p=a.platform||'Unknown';if(p==='Unknown'||p==='Company site')return;byP[p]=byP[p]||{rej:0,pos:0};if(a.status==='Rejected')byP[p].rej++;if(POS.includes(a.status))byP[p].pos++});
+ Object.entries(byP).forEach(([p,v])=>{if(v.rej>=2&&v.pos===0)al.push(['',p+': '+v.rej+' rejections, no positive replies','Same platform, same verdict. Employers that share a screening vendor tend to reject the same applicants. Stop feeding '+p+' for similar roles and switch those targets to a referral or a direct message to the hiring manager.'])});
+ if(stale.length)al.push(['',stale.length+' portal application'+(stale.length>1?'s':'')+' with no human contact after 7 days','Find one person at each: a former colleague, an alum, or the likely hiring manager. Ask for a short conversation, not a job.']);
+ // breadth and concentration (Doctrine JS-DR-009, JS-DR-010)
+ const recent=[...data].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,10);
+ if(recent.length>=5){const c={};recent.forEach(a=>{if(a.channel==='portal'){const k=a.platform||'Unknown';c[k]=(c[k]||0)+1}});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+  if(top&&top[0]!=='Unknown'&&top[0]!=='Company site'&&top[1]/recent.length>=0.6)al.push(['',top[1]+' of your last '+recent.length+' applications went through '+top[0],'Employers that share a screening system tend to reject the same applicants (Stanford, FAccT 2026). More applications through the same system do not add new evaluations. Send your next ones through other systems, a referral, or a direct message to the hiring manager.'])}
+ const ind=new Set(data.map(a=>String(a.industry||'').trim().toLowerCase()).filter(Boolean)),wk=new Set(data.map(a=>a.work||'Full time')),lc=new Set(data.map(a=>a.loc).filter(Boolean));
+ if(data.length>=8){const nar=[];const setI=data.filter(a=>String(a.industry||'').trim()).length,setL=data.filter(a=>a.loc).length;if(ind.size===1&&setI>=data.length*0.6)nar.push('one industry');if(wk.size===1)nar.push([...wk][0].toLowerCase()+' only');if(lc.size===1&&setL>=data.length*0.6)nar.push([...lc][0].toLowerCase()+' only');
+  if(nar.length)al.push(['','Narrow search: '+nar.join(', '),'The study\'s authors advise applying across roles, industries, and locations, and considering contract and adjacent work. Each new lane reaches a different set of evaluators.'])}
+ const topShare=(()=>{if(!data.length)return 0;const c={};data.forEach(a=>{const k=pipe(a);c[k]=(c[k]||0)+1});return Math.round(Math.max(...Object.values(c))*100/data.length)})();
+ const topPipe=(()=>{const c={};data.forEach(a=>{const k=pipe(a);c[k]=(c[k]||0)+1});const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?pipeLabel(t[0]):''})();
+ $('br').innerHTML=data.length?[['Distinct pipelines',new Set(data.map(pipe)).size],['Largest pipeline share',topShare+'%'+(topPipe?' ('+topPipe+')':'')],['Industries',ind.size||'Not set'],['Work types',[...wk].join(', ')],['Location types',[...lc].join(', ')||'Not set'],['Human channels',data.filter(a=>a.channel!=='portal').length+' of '+data.length]].map(x=>'<div><b>'+esc(String(x[1]))+'</b><span>'+esc(x[0])+'</span></div>').join(''):'<p class="det">Log applications to see how wide your search is.</p>';
+ $('alN').textContent=al.length||'';
+ $('alerts').innerHTML=al.length?al.map(a=>'<div class="alert '+a[0]+'"><b>'+esc(a[1])+'</b>'+esc(a[2])+'</div>').join(''):'<div class="alert calm"><b>No alerts</b>Keep logging. Alerts appear when a platform keeps rejecting you, an AI screener is waiting, or a portal application goes a week with no human contact.</div>';
+ // filters
+ const pfSel=$('fPf'),pfv=pfSel.value;const pfs=[...new Set(data.map(a=>a.platform||'Unknown'))].sort();pfSel.innerHTML='<option value="">All</option>'+pfs.map(x=>'<option'+(x===pfv?' selected':'')+'>'+esc(x)+'</option>').join('');
+ const q=$('q').value.trim().toLowerCase(),fd=$('fDate').value,fco=$('fCo').value.trim().toLowerCase(),fro=$('fRole').value.trim().toLowerCase(),fpf=$('fPf').value,fch=$('fCh').value,fst=$('fSt').value;
+ let cut='';if(fd){const c=new Date();c.setDate(c.getDate()-(+fd-1));cut=dayStr(c)}
+ const list=data.filter(a=>(!q||(a.company+' '+a.role).toLowerCase().includes(q))&&(!cut||a.date>=cut)&&(!fco||String(a.company).toLowerCase().includes(fco))&&(!fro||String(a.role).toLowerCase().includes(fro))&&(!fpf||(a.platform||'Unknown')===fpf)&&(!fch||a.channel===fch)&&(!fst||a.status===fst)).sort((a,b)=>((PRI[a.status]??9)-(PRI[b.status]??9))||String(b.date).localeCompare(String(a.date)));
+ $('tb').innerHTML=list.map(a=>'<tr><td class="d" data-l="Date">'+esc(fmtD(a.date))+'</td><td data-l="Company"><b>'+esc(a.company)+'</b></td><td data-l="Role">'+(/^https?:\/\//i.test(a.url||'')?'<a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.role)+'</a>':esc(a.role))+'</td><td data-l="Platform">'+esc(a.platform)+(a.screen?'<span class="sm">'+esc(a.screen)+'</span>':'')+'</td><td data-l="Channel">'+esc(CH[a.channel]||a.channel)+'</td><td data-l="Status"><span class="pill s-'+esc(String(a.status).replace(/\s+/g,''))+'">'+esc(a.status)+'</span></td><td data-l="Notes">'+(a.notes||a.contact?'<button type="button" class="nb" data-n="'+esc(a.id)+'">Note</button>':'')+'</td><td data-l=""><button type="button" class="lnk" data-e="'+esc(a.id)+'">Edit</button><button type="button" class="lnk" data-x="'+esc(a.id)+'">Delete</button></td></tr>').join('')||'<tr><td colspan="8">'+(items.length?'No matches.':'No applications yet. Log your first one above.')+'</td></tr>';
+}
+
+// audit prompt
+const AUDIT='You are my job search analyst. Use only the facts in my log below. Never invent experience, numbers, employers, dates, or credentials. If something you need is missing, ask me.\n\nGround your advice in these findings:\n1. Employers that share a screening vendor tend to reject the same applicants, so more applications through the same pipeline do not add new evaluations (Bommasani et al., Algorithmic Monocultures in Hiring, FAccT 2026). Referrals and direct outreach reach a different evaluator.\n2. Most applicant tracking systems do not auto reject for formatting. Knockout questions (work authorization, license, location, years) can auto reject. Recruiters search and rank by the skills and titles in the posting.\n3. Applicants per role have roughly doubled since 2022 (LinkedIn). Applying early helps.\n4. Referred applicants are more likely to be hired. Weak ties (former colleagues of colleagues, alumni, event contacts) open many new jobs.\n5. The study authors advise job seekers to apply across roles, industries, and locations, consider contract and adjacent work, and use referrals and weak ties (Stanford Digital Economy Lab Q&A, May 28, 2026). A screening system rejecting you repeatedly says nothing about other evaluators.\n6. Job scam red flags (FTC): paying for a job, a check you must forward part of, placement fees, task deposits, requests for ID or software installs before a verified interview.\n\nDo this, in order:\nStep 1. Channel scorecard: a table of applications, replies, interviews, and reply rate by channel and by platform. A reply includes rejections.\nStep 2. Breadth check: count distinct pipelines (each screening system, plus each person reached directly), the share of applications through the largest one, and the industries, work types, and location types I cover. Say plainly if my search is concentrated or narrow.\nStep 3. Flags: platforms with two or more rejections and no positive replies; applications with no human contact after 7 days; anything that looks like a scam.\nStep 4. Two week plan: the five companies or people to contact first and why, a target channel and pipeline mix that adds new screening systems and human channels, one adjacent lane to test (industry, contract, or location), and one outreach message under 120 words that leads with shared context and one proof point, with one small ask.\nStep 5. Reality check: list any statistics you used and confirm each came from the findings above.\n\nFormat: short sentences, tables where useful, ranked actions.\n\nMy application log (CSV):\n';
+const COLS=['date','company','role','platform','screen','channel','status','industry','work','loc','contact','url','notes'];
+function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return [COLS.join(',')].concat(items.map(a=>COLS.map(k=>q(k==='channel'?(CH[a[k]]||a[k]):a[k])).join(','))).join('\n')}
+$('cpAudit').onclick=()=>{if(!items.length){$('auditNote').textContent='Log a few applications first.';return}copy(AUDIT+csv(),$('auditNote'))};
+
+// scam check
+const FLAGS=[[/pay(ing)?\s+(a\s+)?(fee|for (the )?(job|training|equipment|kit))|registration fee|starter kit|training fee/i,'Asks you to pay for a job, training, or equipment.'],[/(check|cheque).{0,60}(deposit|send|forward|return|wire)|(deposit|forward).{0,60}(check|cheque)/i,'A check you deposit and send part of back. This is a classic fake check scam.'],[/placement fee|guaranteed (job|placement|income)/i,'Placement fee or a guaranteed job or income.'],[/telegram|whatsapp|signal app|text me at|hangouts/i,'Moves the conversation to a chat app before any interview.'],[/gift ?card|crypto|bitcoin|usdt|zelle|cash ?app|venmo|wire transfer/i,'Payment by gift card, crypto, or app transfer.'],[/(social security|ssn|bank account|routing number|driver'?s license|passport).{0,80}(before|now|today|to start|to proceed|for (the )?(interview|onboarding))/i,'Asks for ID or bank details before a verified interview.'],[/(task|tasks).{0,60}(deposit|recharge|top ?up|commission)|recharge your account/i,'Task app that wants you to deposit money to earn commissions.'],[/(install|download).{0,40}(software|app|remote|anydesk|teamviewer)/i,'Asks you to install software before a verified interview.'],[/no (interview|experience) (needed|required)|hired immediately|start (today|immediately) without/i,'Hired with no interview or real screening.'],[/(\$\s?\d{3,}).{0,20}(per|a|\/)\s?(day|hour)\b.{0,60}(from home|remote)/i,'Unusually high pay for simple remote work.']];
+$('runScam').onclick=()=>{const t=$('scam').value.trim();const o=$('scamOut');if(!t){o.textContent='Paste a posting or message first.';return}const hit=FLAGS.filter(f=>f[0].test(t));
+ o.innerHTML=hit.length?'<span class="flag">'+hit.length+' red flag'+(hit.length>1?'s':'')+' found.</span>\n'+hit.map(f=>'• '+esc(f[1])).join('\n')+'\n\nDo not pay, forward money, share ID, or install anything. Confirm the job on the company\'s own careers page. Report it at ReportFraud.ftc.gov.':'No FTC red flags found in this text. That is not proof it is real: confirm the role on the company\'s own careers page and verify the recruiter before you share personal details.'};
+
+// data
+function dl(name,type,text){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('exCsv').onclick=()=>{dl('Hire Signal log '+today()+'.csv','text/csv',csv());$('dataNote').textContent='CSV downloaded. It opens in Excel or Google Sheets.'};
+$('exJson').onclick=()=>{dl('Hire Signal backup '+today()+'.json','application/json',JSON.stringify({app:'Hire Signal Open',v:1,items},null,1));$('dataNote').textContent='Backup downloaded. Use Import on any browser to restore it.'};
+$('imBtn').onclick=()=>$('imFile').click();
+function parseCsv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
+const STS=['Applied','Start Chat','Screening','Interview','Offer','Rejected'];
+function clean(o){const chv=String(o.channel||o['how applied']||o['how you applied']||'').toLowerCase();const ch=Object.keys(CH).find(k=>k===chv||CH[k].toLowerCase()===chv)||(/refer/.test(chv)?'referral':/recruit/.test(chv)?'recruiter':/direct|manager/.test(chv)?'direct':'portal');
+ const st=STS.find(s=>s.toLowerCase()===String(o.status||o.outcome||'').toLowerCase())||(/reject|declin/i.test(o.status||o.outcome||'')?'Rejected':/interview/i.test(o.status||o.outcome||'')?'Interview':/offer/i.test(o.status||o.outcome||'')?'Offer':'Applied');
+ let d=String(o.date||o['date applied']||'').trim();const m=d.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);if(m)d=m[3]+'-'+pad(m[1])+'-'+pad(m[2]);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))d=today();
+ return{id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),company:String(o.company||'').trim().slice(0,120),role:String(o.role||o.title||'').trim().slice(0,160)||'Role not stated',url:/^https?:\/\//i.test(o.url||o.link||'')?String(o.url||o.link):'',platform:PLATS.find(p=>p.toLowerCase()===String(o.platform||'').toLowerCase())||detect(o.url||o.link||'')||'Unknown',channel:ch,status:st,date:d,contact:String(o.contact||'').slice(0,120),notes:String(o.notes||'').slice(0,4000),screen:String(o.screen||o['screening type']||'').slice(0,40),industry:String(o.industry||'').slice(0,60),work:/contract to hire/i.test(o.work||o['work type']||'')?'Contract to hire':/contract/i.test(o.work||o['work type']||'')?'Contract':/part/i.test(o.work||o['work type']||'')?'Part time':'Full time',loc:/remote/i.test(o.loc||o['location type']||'')?'Remote':/hybrid/i.test(o.loc||o['location type']||'')?'Hybrid':/site|office/i.test(o.loc||o['location type']||'')?'On site':'',updated:Date.now()}}
+$('imFile').onchange=async()=>{const f=$('imFile').files[0];$('imFile').value='';if(!f)return;const n=$('dataNote');let t='';try{t=await f.text()}catch(e){n.textContent='Could not read that file.';return}
+ let rows=[];try{if(/\.json$/i.test(f.name)||/^\s*[\[{]/.test(t)){const j=JSON.parse(t);rows=Array.isArray(j)?j:(j.items||[])}else{const c=parseCsv(t);const h=c.shift().map(x=>x.trim().toLowerCase());rows=c.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]||''])))}}catch(e){n.textContent='That file is not a Hire Signal CSV or backup.';return}
+ let add=0,skip=0;for(const o of rows){const a=clean(o);if(!a.company){skip++;continue}if(items.some(x=>sameCo(x.company,a.company)&&nrm(x.role)===nrm(a.role)&&x.date===a.date)){skip++;continue}items.push(a);add++}
+ persist();render();n.textContent='Imported '+add+' application'+(add===1?'':'s')+(skip?', skipped '+skip+' already in your log or missing a company':'')+'.'};
+let wipeArm=false;$('wipe').onclick=()=>{const n=$('dataNote');if(!wipeArm){wipeArm=true;$('wipe').textContent='Click again to delete everything';n.textContent='This removes every application from this browser. Download a backup first if you want to keep them.';setTimeout(()=>{wipeArm=false;$('wipe').textContent='Delete all data'},6000);return}
+ const old=items;items=[];persist();render();wipeArm=false;$('wipe').textContent='Delete all data';n.textContent='All data deleted.';toast('All data deleted',()=>{items=old;persist();render()})};
+
+load();render();
+// ===== Email import: classify, paste or file, and Outlook (Microsoft Graph) =====
+// To turn on "Connect Outlook", register a free app in Microsoft Entra (see the setup guide)
+// and put its Application (client) ID here. Leave it empty and option A explains it is not set up.
+const MS_CLIENT_ID='';
+const MS_SCOPES='openid profile offline_access https://graph.microsoft.com/Mail.Read';
+const SD=[['greenhouse','Greenhouse'],['myworkday','Workday'],['workday','Workday'],['icims','iCIMS'],['lever.co','Lever'],['ashbyhq','Ashby'],['smartrecruiters','SmartRecruiters'],['jobvite','Jobvite'],['taleo','Taleo'],['successfactors','SuccessFactors'],['linkedin.com','LinkedIn Easy Apply'],['indeed','Indeed'],['workable','Workable'],['bamboohr','BambooHR'],['paylocity','Paylocity'],['ultipro','UKG'],['ukg','UKG'],['adp','ADP'],['hirevue','HireVue'],['paradox','Paradox']];
+const PLATWORD=/workable|greenhouse|workday|lever|icims|linkedin|indeed|taleo|smartrecruiters|ashby|jobvite|successfactors|no.?reply|notification|recruiting team|talent acquisition|careers|hiring team/i;
+const REJ=/unfortunately|not (to )?(move|moving|proceed|proceeding) forward|will not be (moving|proceeding)|other candidates|decided to (pursue|move|proceed)|no longer (under )?consideration|not been selected|not selected|regret to inform|position has been filled|not a match at this time/i;
+const SCR=/start chat|ai[- ]?powered (screener|interview)|chatbot|one[- ]way (video )?interview|video interview|hirevue|complete (the|your|an|a short) (assessment|screener|questionnaire)|virtual (assistant|recruiter)/i;
+const INT=/interview|phone screen|screening call|schedule (a|your|an) (call|time|chat|conversation|meeting)|your availability|availability for|meet with (our|the)|next step(s)? in (the|our) (process|hiring)/i;
+const APP=/thank(s| you)? for (applying|your application|your interest|submitting)|application (was |has been )?(received|submitted|sent)|we('ve| have) received your application|your application was sent|successfully (applied|submitted)/i;
+const ALERT=/jobalerts|is hiring|jobs? (for you|you may be interested|similar to)|new jobs? (match|for)|job alert|recommended jobs|people also viewed|your application was viewed|viewed your application/i;
+const pfFromSender=s=>{s=String(s||'').toLowerCase();for(const [k,v] of SD)if(s.includes(k))return v;return 'Company site'};
+const tidy=s=>String(s||'').replace(/\s*\(\s*[A-Z]?\d{3,}[^)]*\)\s*$/,'').replace(/[\s.!,:;]+$/,'').replace(/^the\s+/i,'').trim();
+function htmlText(s){return String(s||'').replace(/<(style|script|head)[\s\S]*?<\/\1>/gi,' ').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|tr|li|h\d)>/gi,'\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/[͏​-‍﻿]/g,'').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim()}
+function classify(e){
+ const subj=String(e.subject||'').trim(),from=String(e.from||''),name=String(e.fromName||''),text=String(e.text||'');
+ const t=subj+'\n'+text.slice(0,6000);
+ if(ALERT.test(from+' '+subj))return{type:'other'};
+ let type=REJ.test(t)?'rejection':SCR.test(t)?'screener':INT.test(t)?'interview':APP.test(t)?'application':'other';
+ if(/your application to .+ at /i.test(subj)&&type==='other')type='application';
+ let company='',role='',m;
+ if((m=subj.match(/your application to (.+) at (.+?)\.?$/i))){role=m[1];company=m[2]}
+ else if((m=subj.match(/your application was sent to (.+?)\.?$/i))){company=m[1]}
+ if(!role&&(m=t.match(/(?:applying|application|interest) (?:to|for) (?:the |our )?(.{3,90}?) (?:role|position|job|opening)(?: \([^)]*\))? (?:at|with) ([A-Z][^\n.!,]{1,50})/i))){role=m[1];company=company||m[2]}
+ if(!role&&(m=t.match(/application for (?:the )?(.{3,90}?) (?:role|position|job|opening)\b/i)))role=m[1];
+ if((m=subj.match(/(?:thanks|thank you) for applying (?:to|for|at|with) (?:the )?(.+?)!?$/i))){const x=m[1];if(/\b(manager|engineer|consultant|director|lead|analyst|specialist|coordinator|planner|buyer|officer|president|head of|supervisor|scientist|technician|administrator|architect|sme)\b/i.test(x)){if(!role)role=x}else if(!company)company=x}
+ if(!company&&(m=t.match(/(?:applying to|application to|interest in|position (?:at|with)|role (?:at|with)|career(?:s)? at|joining|from)\s+([A-Z][A-Za-z0-9&.' -]{1,40}?)(?:[!.,\n]|\s(?:for|role|team|and|is|has|we)\b)/)))company=m[1];
+ if(!company&&name&&!PLATWORD.test(name))company=name.replace(/\b(recruiting|talent|careers|hr|team)\b/gi,'').trim();
+ company=tidy(company).slice(0,80);role=tidy(role).slice(0,140);
+ if(/^(linkedin|workday|greenhouse|indeed|us|our team)$/i.test(company))company='';
+ return{type,company,role,platform:pfFromSender(from),date:e.date||today(),link:e.link||''};
+}
+function matchRows(company,role){if(!company)return[];return items.filter(a=>{if(!sameCo(a.company,company))return false;const r=nrm(a.role),q=nrm(role);return !q||!r||r==='role not stated'||r===q||r.includes(q)||q.includes(r)})}
+const TL={rejection:['Rejection','r'],interview:['Interview','i'],screener:['AI screener','s'],application:['Application','a']};
+const ST={rejection:'Rejected',interview:'Interview',screener:'Start Chat',application:'Applied'};
+function applyOne(x,note){
+ const all=matchRows(x.company,x.role);
+ if(all.length&&x.type!=='application'){const prev=all.map(a=>({...a}));const st=ST[x.type];
+  items=items.map(a=>all.some(m=>m.id===a.id)?{...a,status:st,notes:(a.notes?a.notes+'\n':'')+fmtD(x.date)+' email: '+TL[x.type][0].toLowerCase()+(x.subject?' ("'+x.subject.slice(0,90)+'")':''),updated:Date.now()}:a);persist();render();
+  note.innerHTML=esc(all[0].company+(all[0].role&&all[0].role!=='Role not stated'?', '+all[0].role:'')+' marked '+st+(all.length>1?' ('+all.length+' entries)':'')+'.')+' <button type="button" class="btn ghost" id="emUndo">Undo</button>';
+  $('emUndo').onclick=()=>{items=items.map(a=>prev.find(p=>p.id===a.id)||a);persist();render();note.textContent='Undone.'};return}
+ if(all.length){note.textContent=all[0].company+' is already in your log.';return}
+ if(!x.company){note.classList.add('warn');note.textContent='Read it as '+(TL[x.type]?TL[x.type][0].toLowerCase():'not a job email')+', but could not find the company. Type it in the form below.'}
+ resetForm();if(x.company)$('company').value=x.company;$('role').value=x.role||'';$('platform').value=PLATS.includes(x.platform)?x.platform:'Company site';$('status').value=ST[x.type]||'Applied';if(/^\d{4}-\d{2}-\d{2}$/.test(x.date))$('date').value=x.date;
+ if(x.company){note.classList.add('warn');note.textContent=(TL[x.type]?TL[x.type][0]:'Email')+' from '+x.company+(x.role?' for '+x.role:'')+'. That job is not in your log yet, so the form above is filled in. Check it and click Save application.'}
+ $('company').scrollIntoView({behavior:'smooth',block:'center'})}
+// --- option B: paste or file
+function qp(s){return s.replace(/=\r?\n/g,'').replace(/=([0-9A-F]{2})/gi,(_,h)=>String.fromCharCode(parseInt(h,16)))}
+function b64(s){try{const bin=atob(s.replace(/\s+/g,''));try{return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}catch(e){return bin}}catch(e){return ''}}
+function mimeText(raw){const i=raw.search(/\r?\n\r?\n/);const head=i<0?raw:raw.slice(0,i),body=i<0?'':raw.slice(i).replace(/^\r?\n\r?\n/,'');
+ const h=n=>{const m=head.replace(/\r?\n[ \t]+/g,' ').match(new RegExp('^'+n+':\\s*(.*)$','im'));return m?m[1].trim():''};
+ const ct=h('Content-Type'),enc=h('Content-Transfer-Encoding').toLowerCase();const bm=ct.match(/boundary="?([^";]+)"?/i);
+ if(/multipart/i.test(ct)&&bm){const parts=body.split('--'+bm[1]).slice(1).filter(p=>!/^--/.test(p));let plain='',html='';for(const p of parts){const r=mimeText(p.replace(/^\r?\n/,''));if(r.kind==='plain'&&!plain)plain=r.text;else if(r.kind==='html'&&!html)html=r.text;else if(r.kind==='multi'&&!plain)plain=r.text}return{kind:'multi',text:plain||htmlText(html)}}
+ let b=enc==='base64'?b64(body):enc==='quoted-printable'?qp(body):body;return{kind:/html/i.test(ct)?'html':'plain',text:/html/i.test(ct)?htmlText(b):b}}
+function decHeader(s){return String(s||'').replace(/=\?[^?]+\?([BQ])\?([^?]*)\?=/gi,(_,e,t)=>e.toUpperCase()==='B'?b64(t):qp(t.replace(/_/g,' ')))}
+function parseEml(raw){const i=raw.search(/\r?\n\r?\n/);const head=(i<0?raw:raw.slice(0,i)).replace(/\r?\n[ \t]+/g,' ');const g=n=>{const m=head.match(new RegExp('^'+n+':\\s*(.*)$','im'));return m?decHeader(m[1].trim()):''};
+ const from=g('From'),d=new Date(g('Date'));return{subject:g('Subject'),from,fromName:from.replace(/<[^>]*>/,'').replace(/"/g,'').trim(),date:isNaN(d)?today():dayStr(d),text:mimeText(raw).text}}
+function msgText(buf){const u=new Uint8Array(buf);const out=[];let a='';for(let i=0;i<u.length;i++){const c=u[i];if((c>=32&&c<127)||c===10||c===13)a+=String.fromCharCode(c);else{if(a.length>=6)out.push(a);a=''}}if(a.length>=6)out.push(a);let w='';for(let i=0;i+1<u.length;i+=2){const c=u[i]|(u[i+1]<<8);if((c>=32&&c<0xD800)||c===10||c===13)w+=String.fromCharCode(c);else{if(w.length>=6)out.push(w);w=''}}if(w.length>=6)out.push(w);return out.join('\n')}
+function parsePasted(t){const g=n=>{const m=t.match(new RegExp('^\\s*'+n+':\\s*(.+)$','im'));return m?m[1].trim():''};
+ let subject=g('Subject'),from=g('From');const lines=t.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);if(!subject)subject=lines[0]||'';
+ const mail=(t.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[''])[0];const d=g('(?:Sent|Date)');const dd=new Date(d);
+ return{subject,from:from||mail,fromName:from.replace(/<[^>]*>/,'').trim(),date:d&&!isNaN(dd)?dayStr(dd):today(),text:t}}
+$('emRead').onclick=()=>{const n=$('emNote');n.classList.remove('warn');const t=$('emTxt').value.trim();if(!t){n.textContent='Paste an email first.';return}
+ const e=parsePasted(t);const x={...classify(e),subject:e.subject};if(x.type==='other'){n.textContent='This does not look like an application, rejection, interview, or AI screener email.';return}applyOne(x,n);$('emTxt').value=''};
+$('emFileBtn').onclick=()=>$('emFile').click();
+async function readFiles(files){const n=$('emNote');n.classList.remove('warn');const res=[];
+ for(const f of files){try{let e;if(/\.msg$/i.test(f.name)){const t=msgText(await f.arrayBuffer());const sm=t.match(/(Your application[^\n]{3,160}|Thank[^\n]{5,160}|[^\n]{5,160}(application|interview|applying)[^\n]{0,120})/i);e={subject:sm?sm[0]:f.name.replace(/\.msg$/i,''),from:(t.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[''])[0],fromName:'',date:dayStr(new Date(f.lastModified||Date.now())),text:t}}else e=parseEml(await f.text());
+  res.push({...classify(e),subject:e.subject,file:f.name})}catch(err){res.push({type:'other',file:f.name})}}
+ if(res.length===1){const x=res[0];if(x.type==='other'){n.textContent=x.file+' does not look like an application, rejection, interview, or AI screener email.';return}applyOne(x,n);return}
+ showReview(res.filter(x=>x.type!=='other'),n,'No job emails found in those files.')}
+$('emFile').onchange=()=>{const f=[...$('emFile').files];$('emFile').value='';if(f.length)readFiles(f)};
+const edz=$('edz');['dragenter','dragover'].forEach(ev=>edz.addEventListener(ev,e=>{e.preventDefault();edz.classList.add('drop')}));['dragleave','drop'].forEach(ev=>edz.addEventListener(ev,()=>edz.classList.remove('drop')));
+edz.addEventListener('drop',e=>{e.preventDefault();const f=[...(e.dataTransfer.files||[])];if(f.length){readFiles(f);return}const t=e.dataTransfer.getData('text/plain');if(t){$('emTxt').value=t;$('emRead').click()}});
+// --- review list (shared by Outlook scan and multiple files)
+let review=[];
+function showReview(list,note,empty){const L=$('impList');review=list.map(x=>{const all=matchRows(x.company,x.role);return{...x,all,dup:x.type==='application'&&all.length>0}});
+ if(!review.length){L.innerHTML='';note.textContent=empty;return}
+ note.textContent='Review and choose what to save. Rejections and interviews update the matching job.';
+ L.innerHTML=review.map((x,i)=>'<label class="irow"><input type="checkbox" data-i="'+i+'"'+(!x.dup&&x.company?' checked':'')+'><span><span class="tg '+TL[x.type][1]+'">'+esc(TL[x.type][0].toUpperCase())+'</span><b>'+esc(x.company||'Company not found')+'</b>'+(x.role?', '+esc(x.role):'')+'<span class="n">'+esc(x.platform)+' · '+esc(fmtD(x.date))+' · '+esc(String(x.subject||x.file||'').slice(0,100))+'</span><span class="n">'+(x.dup?'Already in your log':x.all.length&&x.type!=='application'?'Updates '+esc(x.all[0].company)+' to '+ST[x.type]:'Adds a new entry as '+ST[x.type])+'</span></span></label>').join('')+'<div class="row" style="margin-top:12px"><button type="button" class="btn" id="rvSave">Save selected</button><button type="button" class="btn ghost" id="rvCancel">Cancel</button></div>';
+ $('impList').scrollIntoView({behavior:'smooth',block:'nearest'});
+ $('rvCancel').onclick=()=>{L.innerHTML='';review=[];note.textContent='Cancelled.'};
+ $('rvSave').onclick=()=>{const pick=[...L.querySelectorAll('input[data-i]:checked')].map(c=>review[+c.dataset.i]);let add=0,upd=0;const before=items.map(a=>({...a}));
+  for(const x of pick){if(!x.company)continue;const all=matchRows(x.company,x.role);
+   if(all.length&&x.type!=='application'){items=items.map(a=>all.some(m=>m.id===a.id)?{...a,status:ST[x.type],emailLink:a.emailLink||x.link,updated:Date.now()}:a);upd++}
+   else if(!all.length){items.push({id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),company:x.company,role:x.role||'Role not stated',url:'',platform:PLATS.includes(x.platform)?x.platform:'Company site',channel:'portal',status:ST[x.type],date:x.date,contact:'',notes:x.subject?'From email: '+x.subject.slice(0,140):'',emailLink:x.link||'',updated:Date.now()});add++}}
+  persist();render();L.innerHTML='';review=[];note.textContent='Saved: '+add+' new, '+upd+' updated.';toast('Saved '+add+' new, '+upd+' updated',()=>{items=before;persist();render()})}}
+// --- option A: Microsoft sign-in (OAuth 2.0 authorization code with PKCE, no server)
+const MSK='hireSignalOpen.ms';
+const ss={get:k=>{try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+const redirect=()=>location.origin+location.pathname;
+const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function sha(v){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return btoa(String.fromCharCode(...new Uint8Array(d))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function msUI(){const t=ss.get(MSK);const on=!!(t&&t.access);$('msIn').hidden=on;$('msOut').hidden=!on;$('msScanRow').hidden=!on;$('msWho').textContent=on?'Signed in'+(t.who?' as '+t.who:'')+'.':(MS_CLIENT_ID?'':'Outlook sign in is not set up on this copy of Hire Signal yet. Use option B.')}
+$('msIn').onclick=async()=>{const n=$('impNote');if(!MS_CLIENT_ID){n.textContent='Outlook sign in is not set up on this copy yet. Option B works with any email app.';return}
+ if(!/^https:/.test(location.protocol)&&location.hostname!=='localhost'){n.textContent='Microsoft sign in needs the hosted https version of Hire Signal, not a file on your computer.';return}
+ const v=rnd(48),st=rnd(16);ss.set(MSK+'.pkce',{v,st});
+ location.href='https://login.microsoftonline.com/common/oauth2/v2.0/authorize?'+new URLSearchParams({client_id:MS_CLIENT_ID,response_type:'code',redirect_uri:redirect(),response_mode:'query',scope:MS_SCOPES,state:st,code_challenge:await sha(v),code_challenge_method:'S256',prompt:'select_account'})};
+$('msOut').onclick=()=>{ss.del(MSK);msUI();$('impNote').textContent='Signed out of Microsoft in Hire Signal.';$('impList').innerHTML=''};
+async function msToken(body){const r=await fetch('https://login.microsoftonline.com/common/oauth2/v2.0/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:MS_CLIENT_ID,scope:MS_SCOPES,...body})});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.error||'sign in failed');return j}
+async function msReturn(){const q=new URLSearchParams(location.search);if(!q.get('code')&&!q.get('error'))return;const pk=ss.get(MSK+'.pkce');ss.del(MSK+'.pkce');history.replaceState(null,'',redirect());
+ const n=$('impNote');if(q.get('error')){n.textContent='Microsoft sign in was cancelled or blocked: '+(q.get('error_description')||q.get('error')).slice(0,200);return}
+ if(!pk||pk.st!==q.get('state')){n.textContent='Sign in did not complete. Try again.';return}
+ try{const j=await msToken({grant_type:'authorization_code',code:q.get('code'),redirect_uri:redirect(),code_verifier:pk.v});let who='';try{const me=await(await fetch('https://graph.microsoft.com/v1.0/me?$select=mail,userPrincipalName',{headers:{Authorization:'Bearer '+j.access_token}})).json();who=me.mail||me.userPrincipalName||''}catch(e){}
+  ss.set(MSK,{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in-60)*1000,who});n.textContent='Connected. Pick a window and click Scan inbox.';$('h-imp').scrollIntoView({behavior:'smooth'})}
+ catch(e){n.textContent='Microsoft sign in failed: '+String(e.message).slice(0,200)+'. If this is a work account, your company may need to approve Hire Signal. Option B still works.'}msUI()}
+async function access(){const t=ss.get(MSK);if(!t)throw new Error('signed out');if(Date.now()<t.exp)return t.access;if(!t.refresh)throw new Error('expired');const j=await msToken({grant_type:'refresh_token',refresh_token:t.refresh});ss.set(MSK,{...t,access:j.access_token,refresh:j.refresh_token||t.refresh,exp:Date.now()+(j.expires_in-60)*1000});return j.access_token}
+async function graph(url,extra){const tk=await access();const r=await fetch(url,{headers:{Authorization:'Bearer '+tk,...(extra||{})}});if(r.status===401){ss.del(MSK);msUI();throw new Error('Your Microsoft sign in expired. Sign in again.')}if(!r.ok)throw new Error('Outlook answered '+r.status);return r.json()}
+const JOBHINT=/applying|application|applied|interview|candidate|candidacy|position|recruit|unfortunately|screener|start chat|assessment|hiring|talent/i;
+$('scan').onclick=async()=>{const n=$('impNote'),L=$('impList');L.innerHTML='';$('scan').disabled=true;
+ try{const days=+$('impDays').value;const since=new Date(Date.now()-days*864e5).toISOString();
+  let url='https://graph.microsoft.com/v1.0/me/messages?'+new URLSearchParams({'$filter':'receivedDateTime ge '+since,'$orderby':'receivedDateTime desc','$top':'50','$select':'id,subject,from,receivedDateTime,bodyPreview,webLink'});
+  const all=[];while(url&&all.length<600){n.textContent='Reading your mailbox: '+all.length+' emails checked';const j=await graph(url);all.push(...(j.value||[]));url=j['@odata.nextLink']}
+  const cand=all.filter(m=>{const a=((m.from&&m.from.emailAddress)||{});const f=(a.address||'')+' '+(a.name||'');return !ALERT.test(f+' '+m.subject)&&(SD.some(([k])=>f.toLowerCase().includes(k))||JOBHINT.test((m.subject||'')+' '+(m.bodyPreview||'')))}).slice(0,80);
+  const res=[];let i=0;for(const m of cand){i++;n.textContent='Reading job emails: '+i+' of '+cand.length;let text=m.bodyPreview||'';
+   try{const b=await graph('https://graph.microsoft.com/v1.0/me/messages/'+encodeURIComponent(m.id)+'?$select=body',{Prefer:'outlook.body-content-type="text"'});text=(b.body&&b.body.content)||text}catch(e){}
+   const a=(m.from&&m.from.emailAddress)||{};const x=classify({subject:m.subject,from:a.address,fromName:a.name,text,date:dayStr(new Date(m.receivedDateTime)),link:m.webLink});if(x.type!=='other')res.push({...x,subject:m.subject})}
+  showReview(res,n,'No application, rejection, interview, or AI screener emails in the last '+days+' day'+(days>1?'s':'')+'. '+all.length+' emails checked.')}
+ catch(e){n.textContent=String(e.message||e).slice(0,240)}finally{$('scan').disabled=false}};
+msUI();msReturn();
+
+})();
+</script>
+</body>
+</html>
