@@ -21,7 +21,7 @@ Anyone in an active job search, especially experienced professionals, veterans, 
 The Public Pack is the short path. The folders behind it show the work:
 * **01-Domain Charter** Scope, the ten gaps, and the rules every file follows.
 * **02-Sources** The source register (36 sources) and a register of related research with links to free PDFs.
-* **03-Source Intelligence Reports** One report per gap, each claim tagged to a source ID.
+* **03-Source Intelligence Reports** Eight reports covering the ten gaps, each claim tagged to a source ID.
 * **04-Doctrine** Principles, decisions, plays, and anti patterns, each traced to a report.
 * **05-AI Execution Guide** Tasks you can hand to Claude or another AI, with guardrails.
 

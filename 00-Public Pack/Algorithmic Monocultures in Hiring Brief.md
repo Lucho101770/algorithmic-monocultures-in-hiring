@@ -76,7 +76,7 @@ The authors' analogy: if only men were recommended for doctor roles and only wom
 | Female | 17 (1.75%) | 4,825 (0.56%) | 4,736 (0.72%) | 1,218 (0.14%) |
 | Male | 1 (0.10%) | 194 (0.02%) | 194 (0.02%) | 49 (0.00%) |
 
-* Shortfall = additional applications that would have been recommended at the most selected group's rate. Black plus Asian = 40,833, the source of the "about 40,000" figure in press coverage.
+* Shortfall = additional applications that would have been recommended at the most selected group's rate.
 * Concentration: 23.3% of positions account for 80% of application level adverse impact against Black applicants. (p. 7)
 * Without the Benjamini Hochberg correction, 17.6% of positions show adverse impact against Black applicants (8.5% Asian). The authors note the uncorrected results may matter for enforcement. (Table 2, p. 6)
 * Gender: very few positions meet both criteria for either gender. Race is the main signal. (p. 25)

@@ -41,7 +41,7 @@ Watch the walkthrough: [Hire Signal How To.mp4](app/Hire%20Signal%20How%20To.mp4
 | [00-Public Pack](00-Public%20Pack) | The short path: field guide, brief, audit prompt, setup guide |
 | [01-Domain Charter](01-Domain%20Charter) | Scope, the ten gaps, and the rules every file follows |
 | [02-Sources](02-Sources) | The source register (36 sources), related research, and the study PDF |
-| [03-Source Intelligence Reports](03-Source%20Intelligence%20Reports) | One report per gap; every claim tagged to a source |
+| [03-Source Intelligence Reports](03-Source%20Intelligence%20Reports) | Eight reports covering the ten gaps; every claim tagged to a source |
 | [04-Doctrine](04-Doctrine) | Principles, decision rules, best practices, and anti patterns, each traced to a report |
 | [05-AI Execution Guide](05-AI%20Execution%20Guide) | Tasks you can hand to any AI, with guardrails |
 | [app](app) | Hire Signal Open Edition and its walkthrough video |
