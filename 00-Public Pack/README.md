@@ -19,11 +19,11 @@ Anyone in an active job search, especially experienced professionals, veterans, 
 
 ## The full domain
 The Public Pack is the short path. The folders behind it show the work:
-* **00-Domain Charter** Scope, the ten gaps, and the rules every file follows.
-* **01-Sources** The source register (36 sources) and a register of related research with links to free PDFs.
-* **02-Source Intelligence Reports** One report per gap, each claim tagged to a source ID.
-* **03-Doctrine** Principles, decisions, plays, and anti patterns, each traced to a report.
-* **04-AI Execution Guide** Tasks you can hand to Claude or another AI, with guardrails.
+* **01-Domain Charter** Scope, the ten gaps, and the rules every file follows.
+* **02-Sources** The source register (36 sources) and a register of related research with links to free PDFs.
+* **03-Source Intelligence Reports** One report per gap, each claim tagged to a source ID.
+* **04-Doctrine** Principles, decisions, plays, and anti patterns, each traced to a report.
+* **05-AI Execution Guide** Tasks you can hand to Claude or another AI, with guardrails.
 
 ## How to use it in two minutes
 1. Read the Field Guide summary table.
@@ -32,7 +32,7 @@ The Public Pack is the short path. The folders behind it show the work:
 
 ## Ground rules
 * This is information, not legal or career guarantees.
-* Numbers come from published sources. The Field Guide and the Brief list theirs at the end, and the full register is in 01-Sources. If you reuse a number, cite its source.
+* Numbers come from published sources. The Field Guide and the Brief list theirs at the end, and the full register is in 02-Sources. If you reuse a number, cite its source.
 * The Stanford paper is licensed CC BY 4.0. This kit summarizes it with credit to the authors.
 
 ## Feedback

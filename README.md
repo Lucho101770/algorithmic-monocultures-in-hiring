@@ -7,9 +7,9 @@ Compiled by Luis "Lucho" Freund, U.S. Marine Corps veteran.
 ## Start here
 
 1. **Use the app:** [Hire Signal](https://lucho101770.github.io/algorithmic-monocultures-in-hiring/app/). Free. No account. Works with Claude, ChatGPT, Gemini, and Copilot. Your log stays in your browser.
-2. **Get set up:** drop [Hire Signal Setup Guide.md](05-Public%20Pack/Hire%20Signal%20Setup%20Guide.md) into any AI and type "Walk me through setting up Hire Signal."
-3. **Read the evidence:** [Job Seeker Field Guide 2026.md](05-Public%20Pack/Job%20Seeker%20Field%20Guide%202026.md), then the [study brief](05-Public%20Pack/Algorithmic%20Monocultures%20in%20Hiring%20Brief.md).
-4. **Audit your search:** paste [Job Search Audit Prompt.md](05-Public%20Pack/Job%20Search%20Audit%20Prompt.md) into any AI with your applications.
+2. **Get set up:** drop [Hire Signal Setup Guide.md](00-Public%20Pack/Hire%20Signal%20Setup%20Guide.md) into any AI and type "Walk me through setting up Hire Signal."
+3. **Read the evidence:** [Job Seeker Field Guide 2026.md](00-Public%20Pack/Job%20Seeker%20Field%20Guide%202026.md), then the [study brief](00-Public%20Pack/Algorithmic%20Monocultures%20in%20Hiring%20Brief.md).
+4. **Audit your search:** paste [Job Search Audit Prompt.md](00-Public%20Pack/Job%20Search%20Audit%20Prompt.md) into any AI with your applications.
 
 To download everything, click **Code**, then **Download ZIP**.
 
@@ -20,7 +20,7 @@ To download everything, click **Code**, then **Download ZIP**.
 * When employers share a screening vendor, they tend to reject the same people. 4% of applicants who applied to 10 positions were rejected by all 10. That is an algorithmic monoculture.
 * The authors advise job seekers to apply across roles, industries, and locations, consider contract and adjacent work, and use referrals and weak ties, which can bypass automated screening.
 
-Every figure traces to [SIR-JS-001](02-Source%20Intelligence%20Reports/SIR-JS-001%20Algorithmic%20Monocultures%20in%20Hiring.md), with page references to the paper.
+Every figure traces to [SIR-JS-001](03-Source%20Intelligence%20Reports/SIR-JS-001%20Algorithmic%20Monocultures%20in%20Hiring.md), with page references to the paper.
 
 ## What Hire Signal does
 
@@ -38,19 +38,19 @@ Watch the walkthrough: [Hire Signal How To.mp4](app/Hire%20Signal%20How%20To.mp4
 
 | Folder | What it holds |
 |---|---|
-| [00-Domain Charter](00-Domain%20Charter) | Scope, the ten gaps, and the rules every file follows |
-| [01-Sources](01-Sources) | The source register (36 sources), related research, and the study PDF |
-| [02-Source Intelligence Reports](02-Source%20Intelligence%20Reports) | One report per gap; every claim tagged to a source |
-| [03-Doctrine](03-Doctrine) | Principles, decision rules, best practices, and anti patterns, each traced to a report |
-| [04-AI Execution Guide](04-AI%20Execution%20Guide) | Tasks you can hand to any AI, with guardrails |
-| [05-Public Pack](05-Public%20Pack) | The short path: field guide, brief, audit prompt, setup guide |
+| [00-Public Pack](00-Public%20Pack) | The short path: field guide, brief, audit prompt, setup guide |
+| [01-Domain Charter](01-Domain%20Charter) | Scope, the ten gaps, and the rules every file follows |
+| [02-Sources](02-Sources) | The source register (36 sources), related research, and the study PDF |
+| [03-Source Intelligence Reports](03-Source%20Intelligence%20Reports) | One report per gap; every claim tagged to a source |
+| [04-Doctrine](04-Doctrine) | Principles, decision rules, best practices, and anti patterns, each traced to a report |
+| [05-AI Execution Guide](05-AI%20Execution%20Guide) | Tasks you can hand to any AI, with guardrails |
 | [app](app) | Hire Signal Open Edition and its walkthrough video |
 
 ## The study
 
 * Paper (free): https://arxiv.org/abs/2605.27371
 * ACM record: https://doi.org/10.1145/3805689.3812400
-* A copy is included in [01-Sources](01-Sources), shared under its Creative Commons Attribution 4.0 license with credit to the authors.
+* A copy is included in [02-Sources](02-Sources), shared under its Creative Commons Attribution 4.0 license with credit to the authors.
 
 ## Ground rules
 
