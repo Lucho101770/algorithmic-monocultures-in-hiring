@@ -408,7 +408,7 @@ load();render();
 // ===== Email import: classify, paste or file, and Outlook (Microsoft Graph) =====
 // To turn on "Connect Outlook", register a free app in Microsoft Entra (see the setup guide)
 // and put its Application (client) ID here. Leave it empty and option A explains it is not set up.
-const MS_CLIENT_ID='';
+const MS_CLIENT_ID='fc458f34-fd29-48b3-b12e-359e71bf2819';
 const MS_SCOPES='openid profile offline_access https://graph.microsoft.com/Mail.Read';
 const SD=[['greenhouse','Greenhouse'],['myworkday','Workday'],['workday','Workday'],['icims','iCIMS'],['lever.co','Lever'],['ashbyhq','Ashby'],['smartrecruiters','SmartRecruiters'],['jobvite','Jobvite'],['taleo','Taleo'],['successfactors','SuccessFactors'],['linkedin.com','LinkedIn Easy Apply'],['indeed','Indeed'],['workable','Workable'],['bamboohr','BambooHR'],['paylocity','Paylocity'],['ultipro','UKG'],['ukg','UKG'],['adp','ADP'],['hirevue','HireVue'],['paradox','Paradox']];
 const PLATWORD=/workable|greenhouse|workday|lever|icims|linkedin|indeed|taleo|smartrecruiters|ashby|jobvite|successfactors|no.?reply|notification|recruiting team|talent acquisition|careers|hiring team/i;
@@ -495,7 +495,7 @@ function showReview(list,note,empty){const L=$('impList');review=list.map(x=>{co
 // --- option A: Microsoft sign-in (OAuth 2.0 authorization code with PKCE, no server)
 const MSK='hireSignalOpen.ms';
 const ss={get:k=>{try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
-const redirect=()=>location.origin+location.pathname;
+const redirect=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 async function sha(v){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return btoa(String.fromCharCode(...new Uint8Array(d))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function msUI(){const t=ss.get(MSK);const on=!!(t&&t.access);$('msIn').hidden=on;$('msOut').hidden=!on;$('msScanRow').hidden=!on;$('msWho').textContent=on?'Signed in'+(t.who?' as '+t.who:'')+'.':(MS_CLIENT_ID?'':'Outlook sign in is not set up on this copy of Hire Signal yet. Use option B.')}
