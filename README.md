@@ -59,6 +59,10 @@ Watch the walkthrough: [Hire Signal How To.mp4](app/Hire%20Signal%20How%20To.mp4
 * The study examined one game based screening vendor. Do not cite it as proof of bias in any other hiring system.
 * Report job scams at ReportFraud.ftc.gov.
 
+## Privacy
+
+Hire Signal runs in your browser and keeps your log on your device. Read the [privacy statement](PRIVACY.md).
+
 ## License
 
 This kit is licensed under [Creative Commons Attribution 4.0 International](LICENSE). Share and adapt it with credit to Luis Freund. The Stanford paper is licensed separately by its authors under the same license.
